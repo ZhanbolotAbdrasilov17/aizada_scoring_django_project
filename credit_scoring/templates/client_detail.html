@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Карточка клиента</h1>
+
+<p><b>ФИО:</b> {{ client.full_name }}</p>
+<p><b>Возраст:</b> {{ client.age }}</p>
+<p><b>Ежемесячный доход:</b> {{ client.monthly_income }}</p>
+<p><b>Стаж работы:</b> {{ client.work_experience }} месяцев</p>
+<p><b>Есть просрочки:</b>
+    {% if client.has_overdue_loans %}
+        Да
+    {% else %}
+        Нет
+    {% endif %}
+</p>
+<p><b>Активные кредиты:</b> {{ client.active_loans_count }}</p>
+
+<hr>
+
+<h2>Кредитные заявки клиента</h2>
+
+<table>
+    <tr>
+        <th>Сумма кредита</th>
+        <th>Срок</th>
+        <th>Балл</th>
+        <th>Решение</th>
+        <th>Дата</th>
+        <th>Подробнее</th>
+    </tr>
+
+    {% for application in applications %}
+    <tr>
+        <td>{{ application.loan_amount }}</td>
+        <td>{{ application.loan_term_months }} мес.</td>
+        <td>{{ application.score }}</td>
+        <td>{{ application.decision }}</td>
+        <td>{{ application.created_at }}</td>
+        <td>
+            <a href="{% url 'application_detail' application.id %}">
+                Открыть
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">У клиента пока нет заявок</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<a class="btn" href="{% url 'add_application' %}">
+    Создать заявку
+</a>
+
+<a class="btn" href="{% url 'edit_client' client.id %}">
+    Редактировать
+</a>
+
+<a class="btn" href="{% url 'delete_client' client.id %}">
+    Удалить
+</a>
+
+{% endblock %}

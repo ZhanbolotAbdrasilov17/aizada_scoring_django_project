@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Аналитический дашборд</h1>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+
+    <div style="background:#f3f4f6; padding:20px; border-radius:10px; width:220px;">
+        <h3>Всего заявок</h3>
+        <h2>{{ total_applications }}</h2>
+    </div>
+
+    <div style="background:#dcfce7; padding:20px; border-radius:10px; width:220px;">
+        <h3>Одобрено</h3>
+        <h2>{{ approved }}</h2>
+    </div>
+
+    <div style="background:#fee2e2; padding:20px; border-radius:10px; width:220px;">
+        <h3>Отказано</h3>
+        <h2>{{ rejected }}</h2>
+    </div>
+
+    <div style="background:#fef9c3; padding:20px; border-radius:10px; width:220px;">
+        <h3>Ручная проверка</h3>
+        <h2>{{ manual }}</h2>
+    </div>
+
+    <div style="background:#dbeafe; padding:20px; border-radius:10px; width:220px;">
+        <h3>Средний балл</h3>
+        <h2>
+            {% if avg_score %}
+                {{ avg_score|floatformat:1 }}
+            {% else %}
+                0
+            {% endif %}
+        </h2>
+    </div>
+
+</div>
+
+{% endblock %}

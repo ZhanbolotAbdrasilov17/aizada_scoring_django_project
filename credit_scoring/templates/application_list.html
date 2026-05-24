@@ -5,6 +5,23 @@
 <a href="{% url 'home' %}">Главная</a>
 <br><br>
 
+<form method="GET" style="margin-bottom: 20px;">
+
+    <label>Фильтр по решению:</label>
+
+    <select name="decision">
+        <option value="">Все заявки</option>
+        <option value="Одобрено">Одобрено</option>
+        <option value="Отказано">Отказано</option>
+        <option value="На ручную проверку">На ручную проверку</option>
+    </select>
+
+    <button type="submit">Фильтровать</button>
+
+    <a class="btn" href="{% url 'application_list' %}">Сбросить</a>
+
+</form>
+
 <table border="1" cellpadding="8">
     <tr>
         <th>Клиент</th>

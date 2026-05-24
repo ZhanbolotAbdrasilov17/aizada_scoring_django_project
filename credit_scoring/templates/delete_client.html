@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Удаление клиента</h1>
+
+<p>
+    Вы действительно хотите удалить клиента
+    <b>{{ client.full_name }}</b>?
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Да, удалить
+    </button>
+
+</form>
+
+<br>
+
+<a class="btn" href="{% url 'client_detail' client.id %}">
+    Отмена
+</a>
+
+{% endblock %}
