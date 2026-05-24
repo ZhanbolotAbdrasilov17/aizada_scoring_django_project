@@ -1,25 +1,24 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Кредитный скоринг</title>
-</head>
-<body>
+{% extends 'base.html' %}
 
-    <h1>Система кредитного скоринга</h1>
+{% block content %}
 
-    <p>Добро пожаловать в систему предварительной оценки кредитоспособности клиентов.</p>
+<h1>Система кредитного скоринга</h1>
 
-    <h2>Статистика</h2>
+<p>
+    Веб-приложение для предварительной оценки кредитоспособности клиентов
+    и поддержки принятия решения по кредитной заявке.
+</p>
 
-    <ul>
-        <li>Количество клиентов: {{ clients_count }}</li>
-        <li>Количество заявок: {{ applications_count }}</li>
-        <li>Одобрено заявок: {{ approved_count }}</li>
-        <li>Отказано заявок: {{ rejected_count }}</li>
-    </ul>
+<h2>Статистика</h2>
 
-    <a href="{% url 'client_list' %}">Перейти к списку клиентов</a>
+<ul>
+    <li>Количество клиентов: {{ clients_count }}</li>
+    <li>Количество заявок: {{ applications_count }}</li>
+    <li>Одобрено заявок: {{ approved_count }}</li>
+    <li>Отказано заявок: {{ rejected_count }}</li>
+</ul>
 
-</body>
-</html>
+<a class="btn" href="{% url 'add_client' %}">Добавить клиента</a>
+<a class="btn" href="{% url 'add_application' %}">Создать заявку</a>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Результат скоринга</h1>
+
+<p><b>Клиент:</b> {{ application.client.full_name }}</p>
+<p><b>Возраст:</b> {{ application.client.age }}</p>
+<p><b>Доход:</b> {{ application.client.monthly_income }}</p>
+<p><b>Сумма кредита:</b> {{ application.loan_amount }}</p>
+<p><b>Срок кредита:</b> {{ application.loan_term_months }} месяцев</p>
+
+<hr>
+
+<h2>Скоринговый балл: {{ application.score }}</h2>
+<h2>Решение: {{ application.decision }}</h2>
+
+<a href="{% url 'home' %}">На главную</a>
+{% endblock %}

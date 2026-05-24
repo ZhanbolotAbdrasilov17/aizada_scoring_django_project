@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+    <h1>Добавить клиента</h1>
+
+    <a href="{% url 'home' %}">Главная</a>
+    <br><br>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Сохранить клиента
+        </button>
+
+    </form>
+{% endblock %}

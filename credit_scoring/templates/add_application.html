@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Создать кредитную заявку</h1>
+
+<a href="{% url 'home' %}">Главная</a>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Рассчитать скоринг</button>
+</form>
+{% endblock %}

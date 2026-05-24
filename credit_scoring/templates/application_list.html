@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Список кредитных заявок</h1>
+
+<a href="{% url 'home' %}">Главная</a>
+<br><br>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Клиент</th>
+        <th>Сумма кредита</th>
+        <th>Срок</th>
+        <th>Балл</th>
+        <th>Решение</th>
+        <th>Дата</th>
+        <th>Подробнее</th>
+    </tr>
+
+    {% for application in applications %}
+    <tr>
+        <td>{{ application.client.full_name }}</td>
+        <td>{{ application.loan_amount }}</td>
+        <td>{{ application.loan_term_months }} мес.</td>
+        <td>{{ application.score }}</td>
+        <td>{{ application.decision }}</td>
+        <td>{{ application.created_at }}</td>
+        <td>
+            <a href="{% url 'application_detail' application.id %}">
+                Открыть
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">Заявок пока нет</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
