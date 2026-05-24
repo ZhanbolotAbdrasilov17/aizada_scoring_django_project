@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список клиентов</title>
+</head>
+<body>
+
+    <h1>Список клиентов</h1>
+
+    <a href="{% url 'home' %}">На главную</a>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>ФИО</th>
+            <th>Возраст</th>
+            <th>Доход</th>
+            <th>Стаж работы</th>
+            <th>Просрочки</th>
+            <th>Активные кредиты</th>
+        </tr>
+
+        {% for client in clients %}
+        <tr>
+            <td>{{ client.full_name }}</td>
+            <td>{{ client.age }}</td>
+            <td>{{ client.monthly_income }}</td>
+            <td>{{ client.work_experience }}</td>
+            <td>
+                {% if client.has_overdue_loans %}
+                    Да
+                {% else %}
+                    Нет
+                {% endif %}
+            </td>
+            <td>{{ client.active_loans_count }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Клиентов пока нет</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
